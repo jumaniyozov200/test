@@ -1,0 +1,262 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1317;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(255, 255, 255, 0.12);
+  --text: #f7f3ee;
+  --muted: #b8b3ae;
+  --accent: #c98e4b;
+  --accent-soft: rgba(201, 142, 75, 0.2);
+  --shadow: 0 22px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #2a2e36 0%, #0f1317 45%);
+  color: var(--text);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  padding: 4rem 1.5rem 6rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120vmin;
+  height: 120vmin;
+  background: radial-gradient(circle, rgba(201, 142, 75, 0.18), transparent 50%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.logo-badge {
+  display: inline-flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  width: fit-content;
+}
+
+.logo-mark {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #c98e4b, #f5d49e);
+  color: #2f1e0f;
+  font-size: 1.7rem;
+}
+
+.hero-text h2 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin: 0 0 1rem;
+  line-height: 1.05;
+}
+
+.hero-text p {
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.floating-cups {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cup {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.9;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+  animation: float 12s ease-in-out infinite;
+}
+
+.cup-1 {
+  top: 10%;
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.cup-2 {
+  top: 35%;
+  left: 78%;
+  animation-delay: 3s;
+}
+
+.cup-3 {
+  top: 60%;
+  left: 40%;
+  animation-delay: 6s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(8deg);
+  }
+}
+
+.main-content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.menu-section,
+.about-section {
+  margin-top: 4rem;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.section-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 2rem;
+}
+
+.menu-card,
+.about-card,
+.brand-item {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+}
+
+.menu-card {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(201, 142, 75, 0.4);
+}
+
+.menu-icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  margin-bottom: 1rem;
+  background: var(--accent-soft);
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.menu-card h3 {
+  margin: 0 0 0.75rem;
+}
+
+.menu-card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.menu-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--text);
+}
+
+.menu-card li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.about-section {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.about-card {
+  padding: 2rem;
+}
+
+.brand-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.brand-item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.brand-logo {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(201, 142, 75, 0.18);
+  color: #f7f3ee;
+  font-size: 1.4rem;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 3rem;
+  }
+
+  .hero-content {
+    gap: 1.5rem;
+  }
+
+  .menu-card,
+  .about-card,
+  .brand-item {
+    padding: 1.5rem;
+  }
+}
